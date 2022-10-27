@@ -13,15 +13,15 @@ The structure of the disk volumes inside is:
 /home use 3% of 1.8TB
 /swaps (I'm not sure of the number)
 
-We need to delete /home and expand /root with the empty disk.
+**We need to delete /home and expand /root with the empty disk.**
 
-The problem is when he uses the command "lvremove /dev/cl/home" he encounters with "Logical volume vg/lv contains a filesystem in use."
+The problem is when he uses the command "**lvremove /dev/cl/home**" he **encounters** with "_Logical volume vg/lv contains a filesystem in use._"
 
 Then he tries to use the lsof command to find the "process id" in used and kill it. It is not because that ID is used by the systems at the first boot.
 
-I decide to edit the /etc/fstab to remove a mounting command from that file and reboot again without /home to mount. After that, I can use the lvremove command to remove the /home volume and can follow the instruction to expand the /root to 1.7 TB. What happens?
+**I decided to edit the /etc/fstab to remove a mounting command from that file and reboot again** without /home to mount. After that, I can use the lvremove command to remove the /home volume and can follow the instruction to expand the /root to 1.7 TB. What happens?
 
-The problem was when you connect to the server by SSH client the system will read your profiles inside your home folder then you cannot remove the home volume. When you unmount it from the booting your connection cannot use any file in the /home, thus you can delete them.
+The problem was **when you connect to the server by SSH client the system will read your profiles inside your home folder** then you cannot remove the home volume. When you unmount it from the booting your connection cannot use any file in the /home, thus you can delete them.
 
 Is it easy to fix it, right? I think so, that is easy to do but why does he cannot do this, because of the less experience to resolve the problem? I think he can do that the next day if he read these documents, that I want to tell him, but he doesn't ask me. How?
 
